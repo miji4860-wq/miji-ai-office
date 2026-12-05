@@ -13,7 +13,7 @@ const ALLOWED_ORIGINS = [
   "http://127.0.0.1:8000"
 ];
 
-const MEMBERS = ["초연", "담연", "부이", "키링", "뮤즈"];
+const MEMBERS = ["초연", "담연", "부이", "키링", "뮤즈", "큐"];
 
 function corsHeaders(origin) {
   const isVercel = /^https:\/\/[a-z0-9-]+\.vercel\.app$/.test(origin || "");
@@ -74,19 +74,19 @@ function statusNormalize(raw) {
 }
 
 function authorOf(text) {
-  const bracket = text.match(/\[(초연|담연|부이|키링|뮤즈)\]/);
+  const bracket = text.match(/\[(초연|담연|부이|키링|뮤즈|큐)\]/);
   if (bracket) return bracket[1];
-  const handled = text.match(/(초연|담연|부이|키링|뮤즈)\s*(?:처리|의견)/);
+  const handled = text.match(/(초연|담연|부이|키링|뮤즈|큐)\s*(?:처리|의견)/);
   if (handled) return handled[1];
-  const any = text.match(/(초연|담연|부이|키링|뮤즈)/);
+  const any = text.match(/(초연|담연|부이|키링|뮤즈|큐)/);
   return any ? any[1] : "기타";
 }
 
 function cleanOpinion(text) {
   return text
     .replace(/^✅\s*/, "")
-    .replace(/^(초연|담연|부이|키링|뮤즈)\s*처리\s*\([^)]*\)\s*:?\s*/, "")
-    .replace(/^\[(초연|담연|부이|키링|뮤즈)\]\s*(\([^)]*\))?\s*:?\s*/, "")
+    .replace(/^(초연|담연|부이|키링|뮤즈|큐)\s*처리\s*\([^)]*\)\s*:?\s*/, "")
+    .replace(/^\[(초연|담연|부이|키링|뮤즈|큐)\]\s*(\([^)]*\))?\s*:?\s*/, "")
     .replace(/^안건\s*#?\d*\s*/, "")
     .trim();
 }
@@ -166,7 +166,7 @@ function parseMeeting(allSecs) {
     if (!t) continue;
     if (inOpinions) {
       opinions.push({ author: authorOf(t), text: cleanOpinion(t), raw: t, id: b.id });
-    } else if (authorOf(t) !== "기타" && /\[(초연|담연|부이|키링|뮤즈)\]|(초연|담연|부이|키링|뮤즈)\s*처리/.test(t)) {
+    } else if (authorOf(t) !== "기타" && /\[(초연|담연|부이|키링|뮤즈|큐)\]|(초연|담연|부이|키링|뮤즈|큐)\s*처리/.test(t)) {
       // an opinion posted above the '💬 각자 의견' heading
       opinions.push({ author: authorOf(t), text: cleanOpinion(t), raw: t, id: b.id });
     } else {
