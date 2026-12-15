@@ -1,23 +1,39 @@
 # 미지 님 비서실 웹앱 (miji-ai-office)
 
 - 프론트: https://miji4860-wq.github.io/miji-ai-office/ (GitHub Pages, `index.html`)
-- 노션 중계 서버: https://miji-ai-office-api.vercel.app/api/hub (Vercel, `api/hub.js`)
-- 노션 공용 허브: 👑 미지 님 비서실 공용 허브 (42588732-2916-814c-82dd-cce3cc72ffb0)
+- 구글 연동 API: Google Apps Script 웹앱 `미지오피스 연동 API (구글)`
+  `https://script.google.com/macros/s/AKfycbxOIZ0kffUjKPcMwwQu1TfjZR8ShGuyG_rX6_HBX7WZuHiWKOgncT23DoF5nOTkJZ1UBQ/exec`
+- 시트: 🎨 비서실 파이프라인 체크보드 & 현황 `1bbG0nHlnKA1o6kLLJEm-v5NZClRvx8rplBifADePVZk`
+- 구글 공용 허브(문서): https://docs.google.com/document/d/1ucWlxnO6ZNbumLyA-ZjmRRfdk6U0H28xLVDwHWqHoaY/edit
 
-## 연동 구조
-- `GET /api/hub` → 비서 5명 상태표, 공용 요청 보드, 최신 회의 안건·각자 의견을 JSON으로 반환
-- `POST /api/hub` → `{action:'instruction'|'agenda'|'memo', text}` 를 노션 허브에 블록으로 기록
-- 웹앱 지휘실에서 보낸 지시는 요청 보드에, `안건:`으로 시작하면 회의 안건으로 올라갑니다.
-- 회의실 탭은 60초마다 허브를 다시 읽어 안건·의견을 보여줍니다.
-- `🔄 실시간 자동` 모드: 가동 중 → 책상, 대기/휴식 → 산책, 회의 중 → 회의실 좌석.
+## 연동 구조 (2026-12-15, 노션·Vercel → 구글 전환)
 
-## Vercel 환경변수
-- `NOTION_TOKEN` (노션 Personal Access Token, Miji AI Office)
-- `HUB_PAGE_ID=42588732-2916-814c-82dd-cce3cc72ffb0`
-- `OFFICE_KEY` (접속 비밀번호. 모든 요청의 `X-Office-Key` 헤더와 일치해야 하며, 없거나 틀리면 401)
+- `GET  {API}?k=4860` → `{ok, members, pipeline, memos, hub}`
+  - `members`: `비서진_현황` 6명 — 이름·상태·핵심 역할·지금 하는 일·갱신시각
+  - `pipeline`: `파이프라인_체크보드` — row(2부터)·날짜·시간·담당·할 일·상태·완료시각/비고
+  - `memos`: `회의안건_메모` — 시각·구분·작성자·내용
+  - `hub`: `{url, sheetUrl, updatedAt}`
+- `POST {API}` (`Content-Type: text/plain;charset=utf-8`, 본문 JSON에 `k` 포함)
+  - `{action:'toggle_pipeline', row, status, note}` — E열 상태, F열 완료시각/비고 갱신(비고가 있으면 그대로 두고 `· 완료 …`만 덧붙였다 뗌)
+  - `{action:'update_member', name, status, task}` — `비서진_현황` 행 갱신
+  - `{action:'instruction'|'agenda'|'memo', text}` — `회의안건_메모` 2행에 새 기록 삽입
+- 키가 틀리면 `{"ok":false,"error":"unauthorized"}`.
+
+## 화면
+
+- **작업실**: `🎨 미리캔버스(통합 아이콘) 파이프라인 체크보드` — 행을 누르면 `⬜ 대기 → 🔄 진행중 → ✅ 완료`로 토글되어 시트에 바로 저장, `⏭` 버튼은 해당없음. 헤더에 `n / m 완료` 진행률.
+- **회의실**: 시트의 안건·메모와 6명 현재 작업을 60초마다 다시 읽습니다.
+- **지도**: `🔄 실시간 자동` 모드가 시트 상태를 따라 캐릭터를 배치합니다.
+- **지휘실**에서 보낸 지시는 시트 `회의안건_메모`에 기록되고, `안건:`으로 시작하면 안건으로 올라갑니다.
+
+## Apps Script
+
+- 스크립트 ID: `1SHTFl5cWXJcr9Ih5tf12x4UCwXgj1Sq5aXMAhZOxjka6O0ccPpSgOe_0` (시트에 바인딩)
+- 배포: 웹 앱 / 실행 `나(miji4860@gmail.com)` / 액세스 `모든 사용자`
+- 코드 사본: `Code.gs` (워크스페이스 `work/gas/Code.gs`)
 
 ## 접속 잠금
+
 - `index.html`에는 비밀번호가 들어 있지 않습니다. 앱은 이 기기의 `localStorage['mijiOffice.key.v3']`에 저장된 키로만 동작합니다.
-- 저장된 키가 없으면 잠금 화면만 보이고, 입력값이 `/api/hub`에서 200을 받을 때만 저장·해제됩니다. 401이면 오류 메시지를 보여 줍니다.
+- 저장된 키가 없으면 잠금 화면만 보이고, 입력값이 API에서 `{"ok":true}`를 받을 때만 저장·해제됩니다.
 - 헤더의 🔒 버튼으로 다시 잠글 수 있습니다(저장된 키 삭제).
-- 응답은 `Cache-Control: private, no-store` + `Vary: X-Office-Key` 로 캐시하지 않습니다. 인증이 헤더에 달려 있어 공유 캐시에 남으면 키 없이도 읽힐 수 있기 때문입니다.
