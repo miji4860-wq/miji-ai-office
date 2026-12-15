@@ -720,7 +720,7 @@ function goTab(name){
 }
 tabs.forEach(function(t){t.addEventListener('click',function(){goTab(t.dataset.tab)})});
 $$('[data-goto]').forEach(function(b){b.addEventListener('click',function(){goTab(b.dataset.goto)})});
-goTab(load(KEY.tab,'map'));
+(function(){var h=(location.hash||'').replace('#','').trim();goTab(panels[h]?h:load(KEY.tab,'map'))})();
 
 /* ================= MAP ================= */
 var PEOPLE={
@@ -1333,6 +1333,10 @@ function applyStatuses(){
   });
   if(moved)toast('🔄 구글 시트 상태가 바뀌어 '+moved+'명이 자리를 옮겼어요');
 }
+function padAt(v){
+  var t=String(v||'');
+  return t.replace(/ (\d):/, ' 0$1:');
+}
 function renderHub(){
   var d=HUB.data;if(!d)return;
   hubLive(true);
@@ -1355,11 +1359,11 @@ function renderHub(){
   var memos=(d.memos||[]);
   var latest=memos.filter(function(m){return m.kind==='안건'})[0]||memos[0];
   var tEl=document.getElementById('hubTitle');
-  if(tEl)tEl.textContent=latest?('['+(latest.kind||'메모')+'] '+latest.text+' · '+(latest.at||'')):'아직 올라온 회의 안건이 없어요';
+  if(tEl)tEl.textContent=latest?('['+(latest.kind||'메모')+'] '+latest.text+' · '+padAt(latest.at)):'아직 올라온 회의 안건이 없어요';
   var rEl=document.getElementById('hubReq');
   if(rEl){
     rEl.innerHTML=memos.slice(0,4).map(function(m){
-      return '<li>'+esc(m.at)+' · '+esc(m.kind)+' — '+esc(m.text)+'</li>';
+      return '<li>'+esc(padAt(m.at))+' · '+esc(m.kind)+' — '+esc(m.text)+'</li>';
     }).join('');
   }
   var oEl=document.getElementById('hubOps');
