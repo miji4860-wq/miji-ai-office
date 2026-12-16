@@ -379,6 +379,19 @@ main{max-width:1080px;margin:0 auto;padding:16px 16px calc(34px + env(safe-area-
 .hubgrid a span.i{font-size:14px;line-height:1}
 .hubgrid a small{display:block;font-size:9.5px;font-weight:700;color:#8C735C;margin-top:1px}
 @media (max-width:400px){.hubgrid{grid-template-columns:1fr 1fr}.hubgrid a{font-size:10.5px;padding:8px 9px}}
+/* ===== 드라이브 폴더 안내 (2026-12-16 새 구조) ===== */
+.foldbox{margin:12px 0 14px;border-radius:18px;padding:12px 13px 11px;background:#FFFBF3;border:1px solid rgba(138,90,50,.22);box-shadow:0 14px 30px -26px rgba(97,57,28,.8)}
+.fold-h{display:flex;align-items:baseline;gap:6px;font-size:12.5px;font-weight:900;color:var(--ink2);margin-bottom:7px}
+.fold-h small{font-size:9.5px;font-weight:800;color:#8C735C}
+.foldgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.foldgrid a{display:flex;align-items:center;gap:6px;padding:8px 9px;border-radius:12px;background:var(--card);border:1px solid var(--line);
+  font-size:11px;font-weight:800;color:var(--ink2);line-height:1.25;text-decoration:none;box-shadow:0 6px 16px -16px rgba(97,57,28,.9);transition:.15s}
+.foldgrid a:hover{background:#FFF9EE;border-color:var(--line2);transform:translateY(-1px)}
+.foldgrid a span.i{font-size:13px;line-height:1}
+.foldgrid a small{display:block;font-size:9px;font-weight:700;color:#8C735C;margin-top:1px}
+.fold-rule{margin:9px 0 0;font-size:10px;font-weight:700;color:#7A6350;line-height:1.55}
+.fold-rule b{color:#5E4A38}
+@media (max-width:400px){.foldgrid{grid-template-columns:1fr 1fr}.foldgrid a{font-size:10px;padding:7px 8px}.fold-rule{font-size:9.5px}}
 #chrLayer{position:absolute;inset:0;z-index:40;pointer-events:none}
 .stage .chr .box{pointer-events:auto}
 .stage .chr .box::before{pointer-events:auto}
@@ -592,6 +605,7 @@ body.locked .lockscreen{display:grid}
         <li><i></i>🖼️ <b>큐</b> → <b>3D 아이콘 제작 전담 · 하루 10장</b> (어도비+미리캔버스+검로드).</li>
         <li><i></i>📋 오늘 흐름: <b>04:00 의견+기획 → 04:30 취합 → 05:00 10종 제작 → 06:00 검수 → 06:30 재작업</b>.</li>
         <li><i></i>📤 이어서 <b>07:00 메타 → 19:30 3플랫폼 업로드</b> + <b>시트·기록 동기화</b>.</li>
+        <li><i></i>📁 드라이브는 <b>01.대기 · 02.반려 · 03.확정완료(미리캔버스/어도비) · 04.검로드n핀터 · 05.인스타</b>로 통일 — <b>미리캔버스+어도비 둘 다 승인</b>되어야 01.대기에서 빼요.</li>
         <li><i></i>🤝 <b>담연</b> 핫딜헌터 · 영문 제목·설명·태그 SEO (커버·핀 이미지는 키링) · 12/16부터 G마켓 이관.</li>
       </ul>
       <button class="btn small" data-goto="work">📋 작업실에서 전체 보기</button>
@@ -661,6 +675,19 @@ body.locked .lockscreen{display:grid}
       <a href="https://docs.google.com/spreadsheets/d/1bbG0nHlnKA1o6kLLJEm-v5NZClRvx8rplBifADePVZk/edit" target="_blank" rel="noopener"><span class="i">🗒️</span><span>회의안건·메모<small>지휘실 기록</small></span></a>
     </div>
 
+    <div class="foldbox" id="driveFolders">
+      <div class="fold-h">📁 드라이브 <b>이미지</b> 폴더 안내 <small>2026-12-16 확정 · 날짜 폴더 폐지</small></div>
+      <div class="foldgrid">
+        <a href="https://drive.google.com/drive/folders/1dgyHzbmENBUYoHdKvoRyo9dUCl-_Solj" target="_blank" rel="noopener"><span class="i">🕐</span><span>01.대기<small>승인 전 전부 · 0001_세트명_아이템명</small></span></a>
+        <a href="https://drive.google.com/drive/folders/1PR5rPtI0J2pSoq_waTW4EeTdQJeVqyRj" target="_blank" rel="noopener"><span class="i">❌</span><span>02.반려<small>반려분 · 반려 보관소 시트</small></span></a>
+        <a href="https://drive.google.com/drive/folders/1Yn2Iycq-orImsTWDsIuDGDU2tFTowXj_" target="_blank" rel="noopener"><span class="i">🎨</span><span>03.확정완료 / 미리캔버스<small>디자인허브 승인분 (44장)</small></span></a>
+        <a href="https://drive.google.com/drive/folders/1tA2_C4yA8p7rMMmT_kQrurHUhXxMJouG" target="_blank" rel="noopener"><span class="i">🖼️</span><span>03.확정완료 / 어도비<small>어도비 스톡 승인분 (29장)</small></span></a>
+        <a href="https://drive.google.com/drive/folders/1Xf3tp4hjNUATn8lKNMYcBwszjFrsKGxA" target="_blank" rel="noopener"><span class="i">🛍️</span><span>04.검로드n핀터<small>키링 커버 1600×900 · 핀 1000×1500</small></span></a>
+        <a href="https://drive.google.com/drive/folders/1JJN2A4Bc9yX8e5GsZAj8aFzAyd6VKWpl" target="_blank" rel="noopener"><span class="i">📸</span><span>05.인스타<small>부이 주간 대박 띠 TOP 3 시상식 이미지</small></span></a>
+      </div>
+      <p class="fold-rule"><b>저장 규칙</b> · 한쪽만 승인되면 <b>01.대기 유지</b> + 승인된 플랫폼 폴더에 사본, <b>미리캔버스+어도비 둘 다 승인되어야 01.대기에서 제외</b>. 반려는 02.반려. 01.대기 파일명은 <b>0001_세트명_아이템명</b> 순번제 — 큐 수정 작업 끝나면 부이가 일괄 정리하고, <b>12/17부터 큐가 새로 올리는 이미지도 마지막 번호 다음(0507_주제_아이템)</b>으로 이어서 붙여요.</p>
+    </div>
+
     <div class="pipe" id="pipeBox">
       <div class="pipe-h"><span>🎨 3플랫폼 공용 3D 아이콘 파이프라인 체크보드</span><span class="pg" id="pipeProg">– / –</span><button class="rf" id="pipeUpd" aria-label="구글 시트에서 새로고침">↻</button></div>
       <div class="pipe-bar"><i id="pipeBar" style="width:0%"></i></div>
@@ -726,14 +753,14 @@ $$('[data-goto]').forEach(function(b){b.addEventListener('click',function(){goTa
 var PEOPLE={
   choyeon:{name:'초연',emoji:'🐣',role:'총괄 · 웹앱 · 업로드 · 실행',color:'#E8B46A',
     hello:'대장님! 오늘 루틴 다 챙겨뒀어요. 19:30 빈자리 확인부터 갈까요? ✨'},
-  buyi:{name:'부이',emoji:'🎨',role:'영문 카피 · 카드·배너 이미지 · 이미지 검수',color:'#8FC7C0',
-    hello:'검로드·핀터레스트 영문 카피랑 06:00 이미지 검수(사방 여백 5~10%), 제가 보고 있어요~ 말씀만 하세요!'},
+  buyi:{name:'부이',emoji:'🎨',role:'영문 카피 · 카드·배너 이미지 · 01.대기 파일명 순번 정리 · 주간 시상식(05.인스타)',color:'#8FC7C0',
+    hello:'검로드·핀터레스트 영문 카피랑 06:00 이미지 검수(사방 여백 5~10%), 그리고 01.대기 파일명 0001 순번 정리까지 제가 맡아요~ 말씀만 하세요!'},
   muse:{name:'뮤즈',emoji:'✨',role:'이미지 검수 · 카드뉴스(@cardnews_4860) · 운세 분석',color:'#C9A6D8',
     hello:'사방 여백·규약 검수랑 카드뉴스·운세 분석은 제가 맡고 있어요! 오늘 소재부터 볼까요? 📰'},
-  keyring:{name:'키링',emoji:'🔑',role:'시트·기록 총괄 · 기획 · 검로드/핀 이미지',color:'#F0C86A',
-    hello:'04:00 주제·키워드 기획, 시트·기록 4곳 동기화, 그리고 검로드 커버(1600×900)·핀터레스트 세로 핀(1000×1500) 이미지까지 제가 맡아요! 🔑'},
-  cue:{name:'큐',emoji:'🖼️',role:'3D 아이콘 제작 전담 · 하루 10장 (어도비+미리캔버스+검로드)',color:'#A79BD9',
-    hello:'큐예요! 하루 10종 3D 아이콘을 2048px RGBA 원본으로 만들어 어도비·미리캔버스·검로드 3곳 규격에 맞춰 올릴게요! 🖼️'},
+  keyring:{name:'키링',emoji:'🔑',role:'시트·기록 총괄 · 기획 · 검로드 커버·핀(04.검로드n핀터)',color:'#F0C86A',
+    hello:'04:00 주제·키워드 기획, 시트·기록 4곳 동기화, 검로드 커버(1600×900)·핀터레스트 세로 핀(1000×1500)은 드라이브 04.검로드n핀터에 올리는 것까지 제가 맡아요! 🔑'},
+  cue:{name:'큐',emoji:'🖼️',role:'3D 아이콘 제작 전담 · 하루 10장 · 01.대기 업로드',color:'#A79BD9',
+    hello:'큐예요! 하루 10종 3D 아이콘을 2048px RGBA 원본으로 만들어 01.대기에 올리고, 어도비·미리캔버스·검로드 3곳 규격에 맞출게요! 🖼️'},
   yeoubyeol:{name:'여우별',emoji:'🐱',role:'복슬 장모 고양이',color:'#B9AFA6',
     hello:'…(스르륵) 야옹. 대장님, 라운지에서 같이 낮잠 어떠세요?'},
   damyeon:{name:'담연',emoji:'🤝',role:'핫딜헌터 · 메타/영문 SEO 전담 · 허브 기록',color:'#7FA8D9',
@@ -1539,6 +1566,15 @@ var BRAIN={
       '접수 완료! 결과 나오면 바로 보고드릴게요.']);
   },
   buyi:function(t){
+    if(has(t,'순번','0001','이름 붙','파일명','이름 정리','번호'))return pick([
+      '01.대기 파일명은 제가 0001_세트명_아이템명 형식으로 맞춰둘게요! 큐 수정 작업이 끝나는 대로 시작할게요 🎨',
+      '0001_겨울 작업공간_케이블정리클립 처럼 세트별로 묶어서 순번 붙여 정리하겠습니다!']);
+    if(has(t,'시상식','시상대','대박 띠','대박띠','05.인스타','인스타 폴더'))return pick([
+      '주간 대박 띠 TOP 3 시상식 이미지는 매주 제가 05.인스타 폴더에 올릴게요! (예: 대박띠 2026-12-14~12-20 시상대) 📸',
+      '시상대 이미지 만들면 05.인스타에 올리고 허브에 링크 남길게요!']);
+    if(has(t,'폴더','드라이브','대기','확정완료','검로드n핀터'))return pick([
+      '드라이브는 01.대기 · 02.반려 · 03.확정완료(미리캔버스/어도비) · 04.검로드n핀터 · 05.인스타로 정리됐어요! 📁',
+      '확정은 플랫폼 폴더로 나눠 넣고, 둘 다 승인되어야 01.대기에서 빼는 걸로 알고 있어요!']);
     if(has(t,'메일','지메일','메일함','받은편지'))return pick([
       '지메일은 요청하실 때만 열어볼게요. 지금 확인할 메일 있으면 말씀 주세요!',
       '메일함 훑어볼게요. 중요한 것만 골라서 정리해둘게요 📮']);
@@ -1568,6 +1604,9 @@ var BRAIN={
     return pick(['음, 그건 제 쪽에서 해볼게요.','소재만 주시면 카드뉴스 바로 만들게요 📰','좋아요. 문구 톤은 담백하게 갈까요?','확인! 한 번에 통과되게 할게요.']);
   },
   keyring:function(t){
+    if(has(t,'폴더','드라이브','04.','검로드n핀터','정리'))return pick([
+      '검로드 커버(1600×900)·핀터레스트 핀(1000×1500)은 드라이브 04.검로드n핀터 폴더에 바로 올릴게요! 🔑',
+      '드라이브는 01.대기 · 02.반려 · 03.확정완료(미리캔버스/어도비) · 04.검로드n핀터 · 05.인스타로 정리됐어요. 둘 다 승인되어야 01.대기에서 빼는 규칙도 같이 챙길게요!']);
     if(has(t,'검로드','핀터레스트','핀','커버','1000','1600','세로'))return pick([
       '검로드 커버는 1600×900, 핀터레스트 세로 핀은 1000×1500으로 제가 만들게요! 🔑',
       '커버·핀 이미지 조합은 제 담당이에요. 아이콘 원본만 큐한테 받아서 바로 올릴게요.',
@@ -1602,6 +1641,10 @@ var BRAIN={
     return pick(['확인했어요 대장님. 허브에 기록해둘게요 🤝','네! 일정에 넣고 진행 상황도 같이 볼게요.','제가 옆에서 현황 체크할게요. 바로 공유드릴게요!']);
   },
   cue:function(t){
+    if(has(t,'폴더','드라이브','01.대기','확정완료','업로드','순번','번호'))return pick([
+      '2048px 원본은 01.대기로 올리고, 어도비 승인분은 03.확정완료/어도비, 미리캔버스 승인분은 03.확정완료/미리캔버스로 사본을 둘게요! 🖼️',
+      '내일부터 제가 새로 올리는 건 부이가 정리한 마지막 번호 다음으로 이어서 붙일게요 (예: 0507_신년 홈트레이닝_폼롤러)!',
+      '01.대기 원본은 두 플랫폼 다 승인될 때까지 지우지 않아요. 규칙대로 챙길게요!']);
     if(has(t,'2048','고해상','해상도','업스케일','RGBA','규격','여백','해상'))return pick([
       '2048px 네이티브 RGBA 투명 PNG 원본으로 만들게요. 사방 여백 5~10%도 맞춰서요 🖼️',
       '어도비·미리캔버스·검로드 3곳 모두 원본 하나로 커버돼요! 미리캔버스용은 1280px 파생으로요.',
