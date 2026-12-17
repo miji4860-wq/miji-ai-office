@@ -1408,12 +1408,22 @@ function renderHub(){
 
 /* ---------- 파이프라인 체크보드 (구글 시트 연동) ---------- */
 var PIPE={busy:false};
+function normPipeStatus(st){
+  var s=String(st||'').trim();
+  if(!s)return '⬜ 대기';
+  if(s.indexOf('완료')>=0||s.indexOf('完了')>=0)return '✅ 완료';
+  if(s.indexOf('진행')>=0)return '🔄 진행중';
+  if(s.indexOf('해당없음')>=0||s.indexOf('건너')>=0||s==='⏭')return '⏭️ 해당없음';
+  return s;
+}
 function pipeNext(st){
+  st=normPipeStatus(st);
   if(!st||st==='⬜ 대기')return '🔄 진행중';
   if(st==='🔄 진행중')return '✅ 완료';
   return '⬜ 대기';
 }
 function pipeClass(st){
+  st=normPipeStatus(st);
   if(st==='✅ 완료')return 'done';
   if(st==='🔄 진행중')return 'ing';
   if(st==='⏭️ 해당없음')return 'skip';
@@ -1422,7 +1432,9 @@ function pipeClass(st){
 function renderPipeline(){
   var box=document.getElementById('pipeList');
   if(!box)return;
-  var list=(HUB.data&&HUB.data.pipeline)||[];
+  var list=((HUB.data&&HUB.data.pipeline)||[]).map(function(p){
+    return Object.assign({},p,{status:normPipeStatus(p.status)});
+  });
   var done=0,skip=0;
   list.forEach(function(p){if(p.status==='✅ 완료')done++;if(p.status==='⏭️ 해당없음')skip++});
   var total=Math.max(0,list.length-skip);
